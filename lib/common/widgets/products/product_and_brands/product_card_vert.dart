@@ -1,10 +1,11 @@
 import 'package:e_store_app/common/styles/shadow_style.dart';
 import 'package:e_store_app/common/widgets/custom_shapes/containers/circular_container.dart';
-import 'package:e_store_app/common/widgets/icons/circular_icon.dart';
 import 'package:e_store_app/common/widgets/image/image_round.dart';
 import 'package:e_store_app/common/widgets/products/cart/product_price_text.dart';
+import 'package:e_store_app/common/widgets/products/favourite_icon/favourite_icon.dart';
 import 'package:e_store_app/common/widgets/texts/brandtitle_verifyicon.dart';
 import 'package:e_store_app/common/widgets/texts/product_title.dart';
+import 'package:e_store_app/features/shop/controllers/cart_controller.dart';
 import 'package:e_store_app/features/shop/controllers/product_controller.dart';
 import 'package:e_store_app/features/shop/models/product_model.dart';
 import 'package:e_store_app/features/shop/screens/product_details/product_details.dart';
@@ -71,11 +72,7 @@ class ProductCardVert extends StatelessWidget {
                   Positioned(
                     top: 0,
                     right: 0,
-                    child: CircularIcon(
-                        isDark: isDark,
-                        icon: Iconsax.heart5,
-                        color: Colors.red,
-                        onPressed: () {}),
+                    child: FavouriteIcon(isDark: isDark, productId: product.id),
                   )
                 ],
               ),
@@ -115,28 +112,61 @@ class ProductCardVert extends StatelessWidget {
                           ],
                         ),
                       ),
-                      Container(
-                        decoration: BoxDecoration(
-                          color: EStoreColors.dark,
-                          borderRadius: BorderRadius.only(
-                              topLeft: Radius.circular(SizesLW.cardRadiusMd),
-                              bottomRight:
-                                  Radius.circular(SizesLW.productImageRadius)),
-                        ),
-                        child: SizedBox(
-                          width: SizesLW.iconLg,
-                          height: SizesLW.iconLg,
-                          child: Center(
-                              child:
-                                  Icon(Iconsax.add, color: EStoreColors.white)),
-                        ),
-                      )
+                      ProductCardAddToCartBUtton(product: product),
                     ],
                   ),
                 ]))
           ],
         ),
       ),
+    );
+  }
+}
+
+class ProductCardAddToCartBUtton extends StatelessWidget {
+  final ProductModel product;
+  const ProductCardAddToCartBUtton({super.key, required this.product});
+
+  @override
+  Widget build(BuildContext context) {
+    final cartController = CartController.instance;
+    return InkWell(
+      onTap: () {
+        if (product.productType == ProductType.single.toString()) {
+          final cartItem = cartController.convertToCartItem(product, 1);
+          cartController.addOneItemToCart(cartItem);
+        } else {
+          ///
+        }
+      },
+      child: Obx(() {
+        final productQuantityInCart =
+            cartController.getProductQuantityInCart(product.id);
+
+        return Container(
+          decoration: BoxDecoration(
+            color: productQuantityInCart > 0
+                ? EStoreColors.primary
+                : EStoreColors.dark,
+            borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(SizesLW.cardRadiusMd),
+                bottomRight: Radius.circular(SizesLW.productImageRadius)),
+          ),
+          child: SizedBox(
+            width: SizesLW.iconLg,
+            height: SizesLW.iconLg,
+            child: productQuantityInCart > 0
+                ? Text(
+                    productQuantityInCart.toString(),
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodyLarge!
+                        .apply(color: EStoreColors.white),
+                  )
+                : Center(child: Icon(Iconsax.add, color: EStoreColors.white)),
+          ),
+        );
+      }),
     );
   }
 }

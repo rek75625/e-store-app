@@ -38,7 +38,7 @@ class CustomHomeCategories extends StatelessWidget {
               return CustomVerticalTextImage(
                   image: category.image,
                   title: category.name,
-                  onTap: () => Get.to(() => SubCategoryScreen()),
+                  onTap: () => Get.to(() => SubCategoryScreen(category:  category)),
                   dark: dark);
             },
           ));

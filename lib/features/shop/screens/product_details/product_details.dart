@@ -85,7 +85,7 @@ class ProductDetails extends StatelessWidget {
           )
         ]),
       ),
-      bottomNavigationBar: BottomAddToCart(),
+      bottomNavigationBar: BottomAddToCart(product: product),
     );
   }
 }

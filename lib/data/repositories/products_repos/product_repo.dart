@@ -79,6 +79,29 @@ class ProductRepo extends GetxController {
     }
   }
 
+  /// Get Favorite products
+  Future<List<ProductModel>> getFavoriteProducts(List<String> productId) async {
+    try {
+      final snapshot = await _db
+          .collection("products")
+          .where(FieldPath.documentId, whereIn: productId)
+          .get();
+      return snapshot.docs
+          .map((e) => ProductModel.fromQuerySnapShot(e))
+          .toList();
+    } on FirebaseAuthException catch (e) {
+      throw FirebaseAuthException(code: e.code).message!;
+    } on FirebaseException catch (e) {
+      throw FirebaseException(code: e.code, plugin: 'firebase_auth').message!;
+    } on FormatException catch (_) {
+      throw FormatException();
+    } on PlatformException catch (e) {
+      throw PlatformException(code: e.code).message!;
+    } catch (e) {
+      throw "Something went wrong, Please try again";
+    }
+  }
+
   /// getAllProducts by Query
   Future<List<ProductModel>> getProductForBrand(
       {required String brandId, int limit = -1}) async {

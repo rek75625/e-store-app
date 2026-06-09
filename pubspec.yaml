@@ -71,7 +71,6 @@ flutter:
     - assets/icons/categories/
     - assets/images/products/
     - .env
-    - assets/images/users/rek.jpeg
     - assets/images/
 
   #---------------- LOCAL FONTS----------------#

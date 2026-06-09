@@ -2,7 +2,6 @@ import 'package:e_store_app/common/styles/shimmer_effect.dart';
 import 'package:e_store_app/common/widgets/Appbar/custom_appbar.dart';
 import 'package:e_store_app/common/widgets/products/cart/custom_cart_counter.dart';
 import 'package:e_store_app/features/persionalization/controllers/user_controller_google.dart';
-import 'package:e_store_app/features/shop/screens/cart/cart_screen.dart';
 import 'package:e_store_app/utils/contants/colors.dart';
 import 'package:e_store_app/utils/contants/text_strings.dart';
 import 'package:flutter/material.dart';
@@ -38,8 +37,10 @@ class HomeCustomAppBar extends StatelessWidget {
       ),
       actions: [
         CartCounterIcon(
-            onPressed: () => Get.to(() => CartScreen()),
-            iconColor: EStoreColors.white),
+          iconColor: EStoreColors.white,
+          counterBgColor: EStoreColors.black,
+          counterTextColor: EStoreColors.white,
+        ),
       ],
     );
   }

@@ -44,11 +44,26 @@ class CategoriesController extends GetxController {
   }
 
   /// load selected category data
+  Future<List<CategoryModel>> getSubCategories(String categoryId) async {
+    try {
+      final subCategories = await _categoryReposit.getSubCategory(categoryId);
+      return subCategories;
+    } catch (e) {
+      LoggerHelper.errorSnakebar(title: "Oh Snap!", message: e.toString());
+      return [];
+    }
+  }
+
   /// get category and sub category data
   Future<List<ProductModel>> getCategoryProducts(
       {required String categoryId, int limit = 4}) async {
-    final products = await ProductRepo.instance
-        .getProductForCategory(categoryId: categoryId, limit: limit);
-    return products;
+    try {
+      final products = await ProductRepo.instance
+          .getProductForCategory(categoryId: categoryId, limit: limit);
+      return products;
+    } catch (e) {
+      LoggerHelper.errorSnakebar(title: "Oh Snap!", message: e.toString());
+      return [];
+    }
   }
 }

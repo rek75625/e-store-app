@@ -5,9 +5,16 @@ import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 
 class ProductQuatityWithAddAndRemove extends StatelessWidget {
-  const ProductQuatityWithAddAndRemove({super.key, required this.isDark});
+  const ProductQuatityWithAddAndRemove(
+      {super.key,
+      required this.isDark,
+      required this.quantity,
+      this.add,
+      this.remove});
 
   final bool isDark;
+  final int quantity;
+  final VoidCallback? add, remove;
 
   @override
   Widget build(BuildContext context) {
@@ -17,17 +24,18 @@ class ProductQuatityWithAddAndRemove extends StatelessWidget {
         CircularIcon(
             isDark: isDark,
             icon: Iconsax.minus,
-            onPressed: () {},
+            onPressed: remove!,
             color: isDark ? EStoreColors.light : EStoreColors.black,
             backgroundColor:
                 isDark ? EStoreColors.darkerGrey : EStoreColors.light),
         SizedBox(height: SizesLW.spaceBtwItems),
-        Text("2", style: Theme.of(context).textTheme.titleSmall),
+        Text(quantity.toString(),
+            style: Theme.of(context).textTheme.titleSmall),
         SizedBox(height: SizesLW.spaceBtwItems),
         CircularIcon(
             isDark: isDark,
             icon: Iconsax.add,
-            onPressed: () {},
+            onPressed: add!,
             color: isDark ? EStoreColors.light : EStoreColors.black,
             backgroundColor:
                 isDark ? EStoreColors.darkerGrey : EStoreColors.light),

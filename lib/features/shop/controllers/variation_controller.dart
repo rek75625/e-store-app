@@ -1,3 +1,4 @@
+import 'package:e_store_app/features/shop/controllers/cart_controller.dart';
 import 'package:e_store_app/features/shop/controllers/images_controller.dart';
 import 'package:e_store_app/features/shop/models/product_model.dart';
 import 'package:e_store_app/features/shop/models/product_vari_model.dart';
@@ -29,7 +30,14 @@ class VariationController extends GetxController {
       ImagesController.instance.selectProductImage.value =
           selectedVariation.image;
     }
+
+    if (selectedVariation.id.isNotEmpty) {
+      final cartController = CartController.instance;
+      cartController.productQuantityInCart.value = cartController
+          .getVariationQuantityInCart(productModel.id, selectedVariation.id);
+    }
     this.selectedVariation.value = selectedVariation;
+    getProductVariationStockStatus();
   }
 
   bool _isSameAttributeValues(Map<String, dynamic> variationAttributes,

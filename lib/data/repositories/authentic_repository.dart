@@ -3,6 +3,7 @@ import 'package:e_store_app/features/authentication/screens/login/login_screen.d
 import 'package:e_store_app/features/authentication/screens/onboarding.dart';
 import 'package:e_store_app/features/authentication/screens/signup/verify_email.dart';
 import 'package:e_store_app/navigate_menu.dart';
+import 'package:e_store_app/utils/local_storage/storage_utility.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
@@ -33,6 +34,7 @@ class AuthenticRepository extends GetxController {
     final user = _auth.currentUser;
     if (user != null) {
       if (user.emailVerified) {
+        await ELocalStorage.init(user.uid);
         Get.offAll(() => NavigateMenu());
       } else {
         Get.offAll(() => VerifyEmailScreen(email: _auth.currentUser?.email));

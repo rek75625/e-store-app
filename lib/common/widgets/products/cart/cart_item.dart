@@ -1,23 +1,25 @@
 import 'package:e_store_app/common/widgets/image/circular_image.dart';
 import 'package:e_store_app/common/widgets/texts/brandtitle_verifyicon.dart';
 import 'package:e_store_app/common/widgets/texts/product_title.dart';
+import 'package:e_store_app/features/shop/models/cart_item_model.dart';
 import 'package:e_store_app/utils/contants/colors.dart';
-import 'package:e_store_app/utils/contants/image_strings.dart';
 import 'package:e_store_app/utils/contants/sizeslw.dart';
 import 'package:e_store_app/utils/helpers/e_helper_func.dart';
 import 'package:flutter/material.dart';
 
 class CustomItemCart extends StatelessWidget {
-  const CustomItemCart({super.key});
+  final CartItemModel item;
+  const CustomItemCart({super.key, required this.item});
 
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
         CircularImage(
-            image: ImageStrings.prodImage1,
+            image: item.image ?? '',
             width: 60,
             height: 60,
+            isNetworkImage: true,
             backgroundColor: EHelperFunc.isDarkMode(context)
                 ? EStoreColors.darkerGrey
                 : EStoreColors.light),
@@ -29,20 +31,22 @@ class CustomItemCart extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            BrandtitleVerifyicon(title: "Sorab"),
-            Flexible(child: ProductTitle(title: "The colorful bicycle")),
+            BrandtitleVerifyicon(title: item.brandName ?? ""),
+            Flexible(child: ProductTitle(title: item.title, maxLines: 1)),
 
             /// Attribute
-            Text.rich(TextSpan(children: [
-              TextSpan(
-                  text: "Color", style: Theme.of(context).textTheme.bodySmall),
-              TextSpan(
-                  text: "Green", style: Theme.of(context).textTheme.bodyLarge),
-              TextSpan(
-                  text: "Size", style: Theme.of(context).textTheme.bodySmall),
-              TextSpan(
-                  text: "UK 08", style: Theme.of(context).textTheme.bodyLarge),
-            ]))
+            Text.rich(TextSpan(
+                children: (item.selectedVariation ?? {})
+                    .entries
+                    .map((e) => TextSpan(children: [
+                          TextSpan(
+                              text: e.key,
+                              style: Theme.of(context).textTheme.bodySmall),
+                          TextSpan(
+                              text: e.value,
+                              style: Theme.of(context).textTheme.bodyLarge),
+                        ]))
+                    .toList()))
           ],
         )),
       ],

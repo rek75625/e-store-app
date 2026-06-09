@@ -33,5 +33,28 @@ class CategoriesRepo extends GetxController {
   }
 
   /// Get all sub categories
+  Future<List<CategoryModel>> getSubCategory(String categoryId) async {
+    try {
+      final snapShot = await _db
+          .collection("categories")
+          .where('parentId', isEqualTo: categoryId)
+          .get();
+      final catList = snapShot.docs
+          .map((document) => CategoryModel.fromMap(document))
+          .toList();
+      return catList;
+    } on FirebaseAuthException catch (e) {
+      throw FirebaseAuthException(code: e.code).message!;
+    } on FirebaseException catch (e) {
+      throw FirebaseException(code: e.code, plugin: 'firebase_auth').message!;
+    } on FormatException catch (_) {
+      throw FormatException();
+    } on PlatformException catch (e) {
+      throw PlatformException(code: e.code).message!;
+    } catch (e) {
+      throw "Something went wrong, Please try again";
+    }
+  }
+
   /// upload categories back to firebase
 }

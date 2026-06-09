@@ -1,8 +1,10 @@
 import 'package:e_store_app/common/widgets/products/cart/addremove_btn.dart';
 import 'package:e_store_app/common/widgets/products/cart/cart_item.dart';
 import 'package:e_store_app/common/widgets/products/cart/product_price_text.dart';
+import 'package:e_store_app/features/shop/controllers/cart_controller.dart';
 import 'package:e_store_app/utils/contants/sizeslw.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class CartItems extends StatelessWidget {
   const CartItems(
@@ -13,30 +15,44 @@ class CartItems extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView.separated(
-        shrinkWrap: true,
-        itemBuilder: (context, index) => Column(
-              children: [
-                CustomItemCart(),
-                if (showAddRemoveButton)
-                  SizedBox(height: SizesLW.spaceBtwItems),
-                if (showAddRemoveButton)
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
+    final cartController = CartController.instance;
+    return Obx(
+      () => ListView.separated(
+          shrinkWrap: true,
+          itemBuilder: (context, index) => Obx(() {
+                final item = cartController.cartItemModelList[index];
+                return Column(
+                  children: [
+                    CustomItemCart(item: item),
+                    if (showAddRemoveButton)
+                      SizedBox(height: SizesLW.spaceBtwItems),
+                    if (showAddRemoveButton)
                       Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          SizedBox(width: 70),
-                          ProductQuatityWithAddAndRemove(isDark: isDark),
+                          Row(
+                            children: [
+                              SizedBox(width: 70),
+                              ProductQuatityWithAddAndRemove(
+                                  isDark: isDark,
+                                  quantity: item.quantity,
+                                  add: () =>
+                                      cartController.addOneItemToCart(item),
+                                  remove: () =>
+                                      cartController.removeOneItemToCart(item))
+                            ],
+                          ),
+                          ProductPriceText(
+                              price: (item.price * item.quantity)
+                                  .toStringAsFixed(1))
                         ],
                       ),
-                      ProductPriceText(price: "256")
-                    ],
-                  ),
-              ],
-            ),
-        separatorBuilder: (context, index) =>
-            SizedBox(height: SizesLW.spacesBtwSections),
-        itemCount: 2);
+                  ],
+                );
+              }),
+          separatorBuilder: (context, index) =>
+              SizedBox(height: SizesLW.spacesBtwSections),
+          itemCount: cartController.cartItemModelList.length),
+    );
   }
 }

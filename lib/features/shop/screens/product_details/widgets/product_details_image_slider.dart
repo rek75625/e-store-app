@@ -1,8 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:e_store_app/common/widgets/appbar/custom_appbar.dart';
 import 'package:e_store_app/common/widgets/custom_shapes/curved_edges/clippath_custom_curved.dart';
-import 'package:e_store_app/common/widgets/icons/circular_icon.dart';
 import 'package:e_store_app/common/widgets/image/image_round.dart';
+import 'package:e_store_app/common/widgets/products/favourite_icon/favourite_icon.dart';
 import 'package:e_store_app/features/shop/controllers/images_controller.dart';
 import 'package:e_store_app/features/shop/models/product_model.dart';
 import 'package:e_store_app/utils/contants/colors.dart';
@@ -10,7 +10,6 @@ import 'package:e_store_app/utils/contants/sizeslw.dart';
 import 'package:e_store_app/utils/helpers/e_helper_func.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:iconsax/iconsax.dart';
 
 class ProductImageSilder extends StatelessWidget {
   final ProductModel product;
@@ -93,14 +92,7 @@ class ProductImageSilder extends StatelessWidget {
           /// Appbar Icons
           CustomAppbar(
             showBackArrow: true,
-            actions: [
-              CircularIcon(
-                isDark: isDark,
-                icon: Iconsax.heart5,
-                color: Colors.red,
-                onPressed: () {},
-              )
-            ],
+            actions: [FavouriteIcon(isDark: isDark, productId: product.id)],
           )
         ],
       ),

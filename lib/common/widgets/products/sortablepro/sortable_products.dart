@@ -19,7 +19,7 @@ class CustomSortableProducts extends StatelessWidget {
       children: [
         /// Dropdown Menu item
         DropdownButtonFormField(
-            value: controller.selectedSortOption.value,
+            initialValue: controller.selectedSortOption.value,
             decoration: InputDecoration(prefixIcon: Icon(Iconsax.sort)),
             items: [
               'Name',
